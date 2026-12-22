@@ -1,0 +1,6 @@
+// node avatar.js : renders profile picture options into brand/
+const {chromium}=require('playwright'),fs=require('fs'),http=require('http'),path=require('path');
+const O={profile_2_couple_yellow:{bg:'#ff9d00',jx:-.86,tx:.92,tt:1,jyaw:.12,jgx:.35,open:.95,cx:-.02,cy:2.15,d:17},profile_1_june:{bg:'#ff9d00',solo:1,jx:0,tx:0,tt:1,jyaw:0,jgx:0,open:1.05,cx:0,cy:2.3,d:12},profile_3_couple_teal:{bg:'#008f86',jx:-.86,tx:.92,tt:1,jyaw:.12,jgx:.35,open:0,cx:-.02,cy:2.15,d:17}};
+const srv=http.createServer((q,s)=>{const u=q.url.split('?')[0];if(u==='/')return s.setHeader('content-type','text/html'),s.end('<script src="bundle2.js"></script>');const f=path.join(__dirname,path.normalize(u));fs.existsSync(f)?s.end(fs.readFileSync(f)):(s.statusCode=404,s.end())});
+srv.listen(0,async()=>{const b=await chromium.launch({args:['--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']});const p=await b.newPage();p.on('pageerror',e=>console.log(e.message));await p.goto('http://localhost:'+srv.address().port+'/?ep=1');await p.evaluate(()=>init(true));
+ for(const k in O)fs.writeFileSync(`brand/${k}.png`,Buffer.from((await p.evaluate(o=>portrait(o),O[k])).split(',')[1],'base64'));process.exit()});
