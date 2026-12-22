@@ -1,0 +1,16 @@
+[
+["J","[furious] THEO! Do you know why I'm mad?!",0.05],
+["T","[confused] You're mad?",0.35],
+["J","[shouting] I've been mad for two HOURS!",0.15],
+["T","[sincere] I thought you were just resting your face.",0.35],
+["J","[shouting] You NEVER know ANYTHING!",0.3],
+["T","[proud] That's not true. I know lots of stuff.",0.25],
+["J","[angry] Then what did I ask you to do?!",0.2],
+["T","[unsure] Breathe quieter?",0.8],
+["J","[screaming] The DISHWASHER! On TUESDAY!",0.25],
+["T","[confused] What's today?",0.4],
+["J","[shouting] FRIDAY!",0.15],
+["T","[cheerful] Oh! So I'm early. For next Tuesday.",0.4],
+["J","[screaming in frustration] UGHHH!",0.3],
+["T","[timid] Are you mad?",1.3]
+]

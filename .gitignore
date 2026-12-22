@@ -1,0 +1,9 @@
+node_modules/
+out/
+bundle.js
+bundle2.js
+*.f32
+vo/voice.wav
+.env*
+*.log
+__pycache__/

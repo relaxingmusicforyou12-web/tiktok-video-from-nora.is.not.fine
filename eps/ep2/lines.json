@@ -1,0 +1,14 @@
+[
+["J","[furious] THEO! What day is it today?!",0.05],
+["T","[clueless] I don't know. Trash day?",0.35],
+["J","[screaming] It's our ANNIVERSARY!",0.35],
+["T","[confused] Of what?",0.4],
+["J","[shouting] Of US!",0.2],
+["T","[cheerful] Oh, nice! How long?",0.4],
+["J","[outraged] You don't KNOW?! What color are my eyes?!",0.2],
+["T","[unsure] Open?",0.9],
+["J","[shouting] What's my middle name?!",0.25],
+["T","[amazed] You have a middle name?",0.4],
+["J","[screaming] Do you know ANYTHING, Theo?!",0.25],
+["T","[thoughtful] Penguins have knees.",1.2]
+]
