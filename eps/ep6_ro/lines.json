@@ -1,0 +1,18 @@
+[
+["J","[furious] THEO! Tu mă ASCULȚI măcar?!",0.05],
+["T","[sweet, reassuring] Sigur că da, iubito.",0.3],
+["X","[flat, calm, inner monologue] N-am mai auzit niciun cuvânt de marți.",0.4],
+["J","[angry] Ce-ai SPUS?!",0.45],
+["T","[nervous] Nimic! Am zis că arăți bine.",0.25],
+["X","[smug, calm, inner monologue] Perfect. Habar n-are.",0.35],
+["J","[shouting] Te AUD, să știi!",0.35],
+["X","[impressed, calm, inner monologue] Uau. Ce bine ghicește.",0.4],
+["J","[screaming] Vorbești cu voce TARE, Theo!",0.3],
+["X","[nervous, whispering] Bun. Stai calm. Nu-i spune de ce nu golești niciodată mașina de spălat vase.",0.5],
+["J","[suspicious, angry] Și DE CE nu golești mașina de spălat vase?!",0.3],
+["X","[calm, matter of fact] Pentru că e treabă de femeie.",0.4],
+["J","[screaming] Treabă de FEMEIE?!",0.6],
+["X","[worried, calm] Of, nu. Și asta am zis-o cu voce tare.",0.35],
+["J","[cold, menacing] Știi ce mai e treabă de femeie? Să hotărască cine doarme pe CANAPEA!",0.5],
+["X","[smug, calm] S-a păcălit. Ador canapeaua asta.",0.5]
+]
