@@ -4,8 +4,8 @@ import {RenderPass} from 'three/examples/jsm/postprocessing/RenderPass.js';
 import {GTAOPass} from 'three/examples/jsm/postprocessing/GTAOPass.js';
 import {OutputPass} from 'three/examples/jsm/postprocessing/OutputPass.js';
 import {V,cl,ss,rng} from './kit.js';import {makeChar,faceZ} from './char.js';import {envFor,livingRoom,ice,kitchen,bowl,barRoom,barBack,doorSet,potatoSet,phoneSet,bubble} from './sets.js';
-import T1 from '../eps/ep1/timeline.json';import T2 from '../eps/ep2/timeline.json';import T3 from '../eps/ep3/timeline.json';import T4 from '../eps/ep4/timeline.json';import T5 from '../eps/ep5/timeline.json';import T6 from '../eps/ep6/timeline.json';import T6ro from '../eps/ep6_ro/timeline.json';import {direct} from './direct.js';
-const EPQ=new URLSearchParams(location.search).get('ep')||'1',EP=parseInt(EPQ),TL=EPQ==='6_ro'?T6ro:[T1,T2,T3,T4,T5,T6][EP-1];
+import T1 from '../eps/ep1/timeline.json';import T2 from '../eps/ep2/timeline.json';import T3 from '../eps/ep3/timeline.json';import T4 from '../eps/ep4/timeline.json';import T5 from '../eps/ep5/timeline.json';import T6 from '../eps/ep6/timeline.json';import T5ro from '../eps/ep5_ro/timeline.json';import T6ro from '../eps/ep6_ro/timeline.json';import {direct} from './direct.js';
+const EPQ=new URLSearchParams(location.search).get('ep')||'1',EP=parseInt(EPQ),TL={'5_ro':T5ro,'6_ro':T6ro}[EPQ]||[T1,T2,T3,T4,T5,T6][EP-1];
 const W=1080,H=1920,FPS=30;
 // ---------- acting ----------
 const base={rage:0,leanX:0,twist:0,leanZ:0,yaw:0,pitch:0,roll:0,hy:0,hz:0,gx:0,gy:0,lid:.2,squint:0,by:0,bl:0,br2:0,ba:0,curve:0,mx:0,L:[-.42,.5,1.0],R:[.42,.5,1.0]};

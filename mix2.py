@@ -43,5 +43,5 @@ for i,(l,y) in enumerate(zip(L,C)):
     how,h=('tts','') if RO else (how,dec(None));S[0][0]=t;p=-1;words=[]
     for w,s in zip(W,S):s0=max(s[0],p+.07);words.append([w,round(s0,3),round(max(s[1],s0+.08),3)]);p=s0
     env=[round(float(np.sqrt((y[q:q+1470]**2).mean())),3) for q in range(0,n,1470)]
-    tl.append(dict(i=i,w=l[0],s=round(t,3),e=round(t+n/SR,3),words=words,env=env));print(i,l[0],round(t,2),round(t+n/SR,2),how,"| heard:",h,"|"," ".join(f"{q[0]}@{q[1]}" for q in words));t+=n/SR
+    tl.append(dict(**({"cue":l[3]} if len(l)>3 else {}),i=i,w=l[0],s=round(t,3),e=round(t+n/SR,3),words=words,env=env));print(i,l[0],round(t,2),round(t+n/SR,2),how,"| heard:",h,"|"," ".join(f"{q[0]}@{q[1]}" for q in words));t+=n/SR
 m.tofile(f"eps/{ep}/voice.f32");json.dump(dict(dur=DUR,lines=tl),open(f"eps/{ep}/timeline.json","w"))

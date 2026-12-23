@@ -1,0 +1,15 @@
+[
+["J","[demanding, angry] THEO! Ce mi-ai luat de CRĂCIUN?!",0.05],
+["T","[proud] Ceva ce o să adori.",0.3],
+["J","[suspicious, angry] De ce are formă de ASPIRATOR?",0.45],
+["T","[proud] Pentru că e fără fir.",0.4],
+["J","[screaming] Mi-ai luat un ASPIRATOR?!",0.3,{"4":3}],
+["T","[defensive] Ai zis că e murdar pe jos!",0.25],
+["J","[shouting] Ăla era un APROPO! Pentru TINE!",0.2],
+["T","[touched, happy] Aa! E pentru mine? Mulțumesc!",0.4],
+["J","[furious] Și ce e în cutia AIA?!",0.3],
+["T","[sheepish] Un PlayStation. E pentru noi.",0.4],
+["J","[shouting] Are UN SINGUR controller!",0.3],
+["T","[hopeful] Și tu ce mi-ai luat?",0.6],
+["J","[cold, menacing] Mașina de spălat vase. E TOT plină.",0.7,{"2":4,"3":5}]
+]
