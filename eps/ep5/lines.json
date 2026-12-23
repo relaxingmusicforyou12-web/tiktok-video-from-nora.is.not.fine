@@ -1,0 +1,15 @@
+[
+["J","[demanding, angry] THEO! What did you get me for Christmas?!",0.05],
+["T","[proud] Something you're gonna love.",0.3],
+["J","[suspicious, angry] Why is it shaped like a VACUUM?",0.45],
+["T","[proud] Because it's cordless.",0.4],
+["J","[screaming] You got me a VACUUM?!",0.3],
+["T","[defensive] You said the floor was dirty!",0.25],
+["J","[shouting] That was a HINT! For YOU!",0.2],
+["T","[touched, happy] Oh! It's for me? Thank you!",0.4],
+["J","[furious] And what's in THAT box?!",0.3],
+["T","[sheepish] A PlayStation. It's for us.",0.4],
+["J","[shouting] There's ONE controller!",0.3],
+["T","[hopeful] So what did you get me?",0.6],
+["J","[cold, menacing] The dishwasher. It's STILL full.",0.7]
+]

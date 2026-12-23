@@ -20,7 +20,9 @@ export function makeChar(o){
  // legs
  for(const s of[-1,1]){const kx=s*(o.kneeW||.42);legs.add(mesh(limbGeo([V(s*.36,.3,-.1),V(s*.38,.34,.75),V(kx,.27,1.28),V(kx,-.3,1.45),V(kx,-1.2,1.42)],u=>.335-.06*u,34,24),pants));
   legs.add(mesh(limbGeo([V(kx,-1.05,1.42),V(kx,-1.25,1.42),V(kx,-1.4,1.42)],u=>.25,8,20),sock));const f=box(.5,.36,.88,.18,o.slip?M(o.slip,{roughness:.95}):sock,[kx,-1.47,1.62]);legs.add(f)}
+ const stand=new THREE.Group();stand.visible=false;root.add(stand);for(const s of[-1,1])stand.add(mesh(limbGeo([V(s*.36,.35,0),V(s*.38,-.8,.03),V(s*.38,-1.95,0)],u=>.35-.07*u,24,24),pants),box(.52,.36,.9,.18,o.slip?M(o.slip,{roughness:.95}):sock,[s*.38,-2.02,.18]));
  // head
+ const hairG=new THREE.Group(),baldG=new THREE.Group(),hats={};head.add(hairG,baldG);baldG.visible=false;
  head.add(mesh(headGeo(),skin));
  for(const s of[-1,1])head.add(ball(.17,skin,[s*.98,-.1,-.02],[.6,1,.9]));
  const noseM=M(o.nose,{roughness:.5}),n0=noseM.color.clone();head.add(ball(.115,noseM,[0,-.13,faceZ(0,-.13)+.03],[1.1,.9,.9]));
@@ -31,12 +33,19 @@ export function makeChar(o){
   const clip=box(.34,.09,.07,.035,M('#ffd95e',{roughness:.3}),[.62,.66,.86],[-.45,.5,.25]);head.add(clip);
   for(const[x,y]of[[-.42,-.2],[-.52,-.12],[-.34,-.1],[.42,-.2],[.52,-.12],[.34,-.1]])head.add(ball(.02,M('#d9885f'),[x,y,faceZ(x,y)],[1,1,.35]));
  }else{
-  head.add(mesh(headGeo((x,y,z)=>{const a=Math.abs(Math.atan2(x,z));const inF=ss(-.02,.08,.62-y)*ss(-.05,.1,1.3-a);const low=ss(-.35,-.55,y);return 1.05*(1-Math.max(inF,low))+.9*Math.max(inF,low)}),hair));
-  const r=rng(11),n=150;for(let i=0;i<n;i++){const y=1-i/n*1.35,a=i*2.39996,q=Math.sqrt(Math.max(0,1-y*y)),x=Math.sin(a)*q,z=Math.cos(a)*q;if(z>.0&&y<.66&&Math.abs(x)<.93)continue;if(y<-.3)continue;const k=pn(x,y,z)*(1.07+r()*.07);const b=ball(.17+r()*.075,hair,[x*k,y*k*.98,z*k*.96]);head.add(b)}
+  hairG.add(mesh(headGeo((x,y,z)=>{const a=Math.abs(Math.atan2(x,z));const inF=ss(-.02,.08,.62-y)*ss(-.05,.1,1.3-a);const low=ss(-.35,-.55,y);return 1.05*(1-Math.max(inF,low))+.9*Math.max(inF,low)}),hair));
+  const r=rng(11),n=150;for(let i=0;i<n;i++){const y=1-i/n*1.35,a=i*2.39996,q=Math.sqrt(Math.max(0,1-y*y)),x=Math.sin(a)*q,z=Math.cos(a)*q;if(z>.0&&y<.66&&Math.abs(x)<.93)continue;if(y<-.3)continue;const k=pn(x,y,z)*(1.07+r()*.07);const b=ball(.17+r()*.075,hair,[x*k,y*k*.98,z*k*.96]);hairG.add(b)}
   for(const s of[-1,1])head.add(mesh(new THREE.TorusGeometry(.3,.032,14,56),M('#2b211d',{roughness:.25}),[s*.37,.1,faceZ(.37,.1)+.12],[0,s*.16,0]));
   head.add(mesh(new THREE.TorusGeometry(.085,.028,10,24,Math.PI),M('#2b211d',{roughness:.25}),[0,.12,faceZ(0,.1)+.15]));
   for(const s of[-1,1])head.add(mesh(limbGeo([V(s*.66,.13,.98),V(s*.92,.1,.62),V(s*1.03,.05,.05)],u=>.025,12,10),M('#2b211d',{roughness:.25})));
  }
+ // barely anything left: a hint of stubble, a shine and one brave curl
+ if(o.kind!=='bob'){const st=headGeo((x,y,z)=>{const a=Math.abs(Math.atan2(x,z)),f=ss(-.03,.03,.6+.1*Math.cos(x*3)-y)*ss(-.05,.05,1.25-a),l=ss(-.15,-.22,y);return 1.008*(1-Math.max(f,l))+.9*Math.max(f,l)});baldG.add(mesh(st,M('#9a6644',{roughness:.6})));
+  baldG.add(mesh(limbGeo([V(.02,.93,.12),V(.05,1.05,.12),V(-.03,1.15,.16),V(-.09,1.07,.2),V(-.02,1.03,.2)],u=>.032-.018*u,26,10),hair));
+  const sh=ball(.17,new THREE.MeshBasicMaterial({color:'#fff',transparent:true,opacity:.75}),[-.4,.76,.52],[1.1,.32,.25]);sh.rotation.set(-.75,-.35,.28);sh.castShadow=false;baldG.add(sh)}
+ // hats
+ {const g=new THREE.Group(),red=M('#d62839',{roughness:.85}),wh=M('#fffaf2',{roughness:1});const c=mesh(limbGeo([V(0,.62,0),V(0,1.05,-.03),V(.08,1.45,-.05),V(.42,1.68,0),V(.85,1.5,.08)],u=>.98*Math.pow(1-u,.75)+.06,40,36),red);g.add(c);const br=mesh(new THREE.TorusGeometry(.98,.17,18,60),wh,[0,.68,0],[Math.PI/2,0,0]);g.add(br,ball(.2,wh,[.9,1.45,.09]));g.visible=false;head.add(g);hats.santa=g;
+  const a=new THREE.Group(),bn=M('#8a5a35',{roughness:.8});for(const s of[-1,1]){a.add(mesh(limbGeo([V(s*.42,.95,.1),V(s*.6,1.4,.1),V(s*.95,1.75,.08)],()=>.075,20,12),bn),mesh(limbGeo([V(s*.6,1.38,.1),V(s*.45,1.62,.12),V(s*.48,1.85,.12)],()=>.06,16,12),bn),mesh(limbGeo([V(s*.75,1.57,.1),V(s*1.05,1.52,.12),V(s*1.2,1.62,.12)],()=>.055,16,12),bn))}a.visible=false;head.add(a);hats.antlers=a}
  // eyes
  const eyes=[],brows=[],white=M('#fffaf2',{roughness:.2}),blk=M('#17100e',{roughness:.12}),lidM=M(o.lid,{roughness:.6}),glint=new THREE.MeshBasicMaterial({color:'#fff'});
  for(const s of[-1,1]){const e=new THREE.Group();e.position.set(s*.36,.08,faceZ(.36,.08)-.1);e.rotation.y=s*.14;e.scale.set(1,1.14,1);head.add(e);e.add(mesh(new THREE.SphereGeometry(.215,40,30),white));e.children[0].castShadow=false;
@@ -51,7 +60,7 @@ export function makeChar(o){
  // arms
  const arms=[-1,1].map(s=>{const a=mesh(new THREE.BufferGeometry(),arm);a.frustumCulled=false;torso.add(a);const h=new THREE.Group();h.add(ball(.215,skin,[0,0,0],[1,1.05,.85]));const th=ball(.09,skin,[-s*.17,.09,.06],[1,1.4,1]);h.add(th);const cuff=mesh(new THREE.TorusGeometry(.175,.075,12,28),plain);torso.add(h,cuff);return{s,a,h,cuff}});
  const c0=skin.color.clone(),l0=lidM.color.clone(),cR=new THREE.Color('#ee4a34'),lR=new THREE.Color('#c9321f');
- return{root,torso,head,legs,mou,tie,pose(p){const rg=cl(p.rage||0);skin.color.copy(c0).lerp(cR,.8*rg);lidM.color.copy(l0).lerp(lR,.8*rg);noseM.color.copy(n0).lerp(lR,.8*rg);
+ return{root,torso,head,legs,stand,mou,tie,hairG,baldG,hats,pose(p){const rg=cl(p.rage||0);skin.color.copy(c0).lerp(cR,.8*rg);lidM.color.copy(l0).lerp(lR,.8*rg);noseM.color.copy(n0).lerp(lR,.8*rg);
   torso.rotation.set(p.leanX,p.twist,p.leanZ);torso.scale.set(1-.012*p.br,1+.012*p.br,1+.02*p.br);
   head.rotation.set(p.pitch,p.yaw,p.roll,'YXZ');head.position.set(0,2.36+p.hy,.06+p.hz);
   for(const e of eyes){e.g.rotation.set(-p.gy,p.gx,0);const L=cl(Math.max(p.lid,p.blink));e.up.rotation.set(-.75+1.62*L,0,0);e.lo.rotation.set(Math.PI+.62-.45*p.squint-.1*p.blink,0,0);e.gl.visible=L<.75}

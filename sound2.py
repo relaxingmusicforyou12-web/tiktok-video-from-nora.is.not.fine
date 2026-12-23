@@ -36,10 +36,11 @@ for (a,s_,z),(b,_,_) in zip(Q,Q[1:]):
 for e in D["eats"]:
     put(e+.05,nrm(band(nz(.18),1500,6000)*env(.18,.02,.05)),.035)
     for k in range(4):put(e+.66+k*.26,nrm(band(nz(.09)*(R.random(int(.09*SR))>.93),700,5000)*env(.09,.003,.03)),.045-.006*k)
-hot=[l for l in T["lines"] if l["w"]=="J"]                         # steam hiss under her shouting
-for l in hot[1:]:seg(l["s"],min(l["e"]+.5,T["dur"]-.1),band(nz(l["e"]-l["s"]+.7),3500,9000),.022)
-le=T["lines"][-1]["e"];st=Q[-2][0]                                 # last glare: kettle about to blow
-q=np.arange(int(((T["dur"]-.05)-st)*SR))/SR;f=900+1500*(q/q[-1])**1.5;seg(st,(T["dur"]-.05),band(nz(q[-1]+.05),3000,9000)[:len(q)],.05);put(st,np.sin(2*np.pi*np.cumsum(f)/SR+2*np.sin(2*np.pi*7*q))*(q/q[-1])**1.5,.05)
+if EP!="ep4":
+    hot=[l for l in T["lines"] if l["w"]=="J"]                         # steam hiss under her shouting
+    for l in hot[1:]:seg(l["s"],min(l["e"]+.5,T["dur"]-.1),band(nz(l["e"]-l["s"]+.7),3500,9000),.022)
+    le=T["lines"][-1]["e"];st=Q[-2][0]                                 # last glare: kettle about to blow
+    q=np.arange(int(((T["dur"]-.05)-st)*SR))/SR;f=900+1500*(q/q[-1])**1.5;seg(st,(T["dur"]-.05),band(nz(q[-1]+.05),3000,9000)[:len(q)],.05);put(st,np.sin(2*np.pi*np.cumsum(f)/SR+2*np.sin(2*np.pi*7*q))*(q/q[-1])**1.5,.05)
 t=T["lines"][-2]["e"]+.15                                         # awkward clock
 while t<T["lines"][-1]["s"]-.1:
     put(t,nrm(np.sin(2*np.pi*1900*np.arange(int(.05*SR))/SR)*env(.05,.0005,.008)),.05);t+=.4
@@ -57,6 +58,40 @@ if EP=="ep3":                                                     # bar: walking
     seg(0,stop,band(nz(stop),180,900)*(1+.4*np.sin(np.arange(int(stop*SR))/SR*2.3)),.02)
     q=np.arange(int(.32*SR))/SR;put(stop,nrm(band(nz(.32),500,5000)*np.abs(np.sin(2*np.pi*(5*q-6*q*q)))**.5*np.exp(-q*5)),.16)   # record scratch
     whoosh(LN[2]["s"]-.4,.09);sweep(LN[14]["s"]+.35,900,240,.4,.07);put(LN[14]["s"]+1.25,nrm(band(nz(.08),200,1500)*env(.08,.002,.015)),.09)
+LN=T["lines"]
+def chord(t,ms,d,g):
+    q=np.arange(int(d*SR))/SR
+    for x in ms:put(t,np.sin(2*np.pi*440*2**((x-69)/12)*q+.8*np.sin(2*np.pi*5*q))*np.sin(np.pi*q/d)**.7,g)
+def boom(t,g=.3):sweep(t,95,38,.7,g)
+if EP=="ep4":
+    sweep(.36,210,330,.35,.03);put(.33,nrm(band(nz(.06),300,2500)*env(.06,.002,.012)),.12)          # door
+    chord(.75,(60,64,67,72,76),2.6,.016)
+    for i,x in enumerate((84,88,91,96,100)):pluck(1.0+i*.07,x,.02)
+    for c in Q:
+        if c[1]=="O":sweep(c[0],300,760,.16,.12);pluck(c[0]+.1,79,.05)
+        if c[1]=="H":
+            whoosh(c[0]+.1,.09)
+            for k in(.4,.62):put(c[0]+k,nrm(np.sin(2*np.pi*155*np.arange(int(.14*SR))/SR)*np.hanning(int(.14*SR))),.12)
+            pluck(c[0]+.4,88,.05);pluck(c[0]+.5,93,.05)
+    w=LN[11]["words"][1];a,b=int((w[1]-.05)*SR),int(min(LN[11]["e"],w[2]+.12)*SR);v=v.copy();v[a+int(.1*SR):b]=0;d=(b-a)/SR-.1;q=np.arange(int(d*SR))/SR  # bleep
+    put(w[1]+.05,np.sin(2*np.pi*1000*q)*np.minimum(1,np.minimum(q,d-q)/.006),.13);boom(LN[11]["s"]-.1)
+    t=LN[2]["s"]
+    for i,x in enumerate((60,59,58,57)):pluck(LN[2]["e"]-.05+i*.09,x,.03)                              # sad little run
+    q0=Q[-2][0]+.15                                                                                   # crickets on the last smile
+    for k in range(2):
+        for j in range(3):
+            if q0+k*.35+j*.05<T["dur"]-.1:put(q0+k*.35+j*.05,nrm(np.sin(2*np.pi*4300*np.arange(int(.035*SR))/SR)*np.hanning(int(.035*SR))),.03)
+if EP=="ep5":                                                                                        # Jingle Bells (public domain) until she blows up
+    stop=LN[4]["s"]-.1;t=0;b8=.21
+    mel=[(76,1),(76,1),(76,2),(76,1),(76,1),(76,2),(76,1),(79,1),(72,1.5),(74,.5),(76,4),(77,1),(77,1),(77,1.5),(77,.5),(77,1),(76,1),(76,1),(76,.5),(76,.5),(76,1),(74,1),(74,1),(76,1),(74,2),(79,2)]
+    for x,l in mel:
+        if t>stop:break
+        pluck(t,x,.018);pluck(t,x+12,.008);t+=l*b8*1.35
+    t=0
+    while t<stop:put(t,nrm(band(nz(.09),6000,14000)*env(.09,.002,.025)),.012);t+=b8*1.35
+    q=np.arange(int(.32*SR))/SR;put(stop,nrm(band(nz(.32),500,5000)*np.abs(np.sin(2*np.pi*(5*q-6*q*q)))**.5*np.exp(-q*5)),.14)
+    for i,x in enumerate((76,76,76)):pluck(LN[7]["e"]+.0+i*.12,x+12,.025)
+    boom(LN[12]["s"]-.15,.2)
 m=v+fx;m[-int(.12*SR):]*=np.linspace(1,0,int(.12*SR))
 m.astype(np.float32).tofile("eps/"+EP+"/mix.f32");v.astype(np.float32)
 rms=lambda x:20*np.log10(np.sqrt((x**2).mean())+1e-9);print("voice",rms(v),"fx",rms(fx),"peak",abs(m).max())

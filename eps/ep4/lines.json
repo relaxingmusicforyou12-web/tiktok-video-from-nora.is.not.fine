@@ -1,0 +1,21 @@
+[
+["N","[dry, storytelling] Your boyfriend walks through the door with a brand-new haircut.",0.05],
+["N","[deadpan] And by brand-new, you mean there's barely anything left.",0.2],
+["N","[deadpan] It's SHORT. Like, military emergency short.",0.2],
+["T","[proud, hopeful] So... what do you think?",0.35],
+["J","[fake sweet, strained] Baby, I actually love it!",0.55],
+["N","[flat] You don't love it. He looks like a freshly peeled potato.",0.25],
+["J","[fake cheerful] It makes your face look so much more defined!",0.3],
+["N","[deadpan] Unfortunately, there's now a LOT more face to define.",0.2],
+["T","[suspicious] Why are you looking at me like that?",0.35],
+["J","[fake sweet] I'm just admiring the masterpiece.",0.25],
+["T","[happy] Good, because we're seeing your parents tonight.",0.3],
+["N","[quiet dread] Oh. Fuck.",0.45],
+["J","[nervous, fake cheerful] Actually, I think we should have a quiet night at home.",0.3],
+["T","[hurt] You really hate my haircut, don't you?",0.35],
+["J","[offended gasp] Excuse me? I'm obsessed!",0.2],
+["T","[suspicious] Then why haven't you kissed me?",0.25],
+["J","[sincere] I'm waiting for the hair to grow back. I want to kiss the final version.",0.5],
+["T","[shouting] YOU picked the picture for the BARBER!",0.7],
+["N","[slow realization] And that's when you remember... You absolutely did.",0.6]
+]

@@ -11,8 +11,9 @@ def squeeze(y,keep=.16):   # shorten dead air inside a line, crossfaded
             m1=i*h+int(keep*SR/2);m2=j*h-int(keep*SR/2);p=y[a:m1+200].copy();w=np.linspace(0,1,200);p[-200:]=p[-200:]*(1-w)+y[m2-200:m2]*w;out=np.concatenate([out,p]);a=m2
         i=max(j,i+1)
     return np.concatenate([out,y[a:]])
+TEMPO=next((a[5:] for a in sys.argv if a.startswith("tempo")),"1")   # e.g. tempo1.06
 for i,l in enumerate(L):
-    x=np.frombuffer(subprocess.run(["ffmpeg","-v","error","-i",f"eps/{ep}/vo/{i:02d}.mp3","-f","f32le","-ac","1","-ar",str(SR),"-"],capture_output=True).stdout,np.float32)
+    x=np.frombuffer(subprocess.run(["ffmpeg","-v","error","-i",f"eps/{ep}/vo/{i:02d}.mp3","-af","atempo="+TEMPO,"-f","f32le","-ac","1","-ar",str(SR),"-"],capture_output=True).stdout,np.float32)
     h=441;e=np.array([np.sqrt((x[k:k+h]**2).mean()) for k in range(0,len(x)-h,h)]);on=np.where(e>max(e.max()*.05,.004))[0];y=x[max(0,on[0]*h-700):on[-1]*h+3000].copy()
     y=squeeze(y)
     y[:300]*=np.linspace(0,1,300);y[-2000:]*=np.linspace(1,0,2000);y*=(.15 if l[0]=="J" else .125)/np.sqrt((y[np.abs(y)>.02]**2).mean());C.append(np.tanh(y*1.1)/1.1)
