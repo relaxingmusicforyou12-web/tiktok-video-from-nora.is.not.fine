@@ -1,0 +1,77 @@
+[
+[
+"J",
+"[whispering, sweet] Babe? Are you sleeping?",
+0.35
+],
+[
+"T",
+"[sleepy] No. Why?",
+0.35
+],
+[
+"Y",
+"[calm, cold, inner monologue] Good. He still has a chance to save this relationship.",
+0.4
+],
+[
+"J",
+"[sweet, casual] Nothing. Just wanted to talk.",
+0.3
+],
+[
+"T",
+"[sleepy, yawning] Okay, but can we make it quick? I'm really tired.",
+0.35
+],
+[
+"Y",
+"[outraged] QUICK?! Am I a conversation, or a DENTIST appointment?!",
+0.35
+],
+[
+"J",
+"[fake calm, passive aggressive] Never mind. Go to sleep.",
+0.35
+],
+[
+"T",
+"[sleepy] Are you sure?",
+0.3
+],
+[
+"J",
+"[cold, clipped] Absolutely.",
+0.3
+],
+[
+"Y",
+"[screaming, desperate] STOP me! BEG me! Show some EMOTION!",
+0.4
+],
+[
+"T",
+"[sleepy, sweet] Okay. Goodnight, love you.",
+0.4
+],
+[
+"J",
+"[furious, shouting] That's IT?!",
+0.7
+],
+[
+"T",
+"[startled] What NOW?!",
+0.2
+],
+[
+"Y",
+"[wounded, dramatic] He said goodnight. Not \"please stay.\" Not \"I need you.\" GOODNIGHT!",
+0.45
+],
+[
+"X",
+"[flat, defeated, inner monologue] I'm sleeping on the couch tomorrow, aren't I?",
+0.5
+]
+]

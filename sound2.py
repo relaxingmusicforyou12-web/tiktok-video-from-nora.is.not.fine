@@ -36,7 +36,7 @@ for (a,s_,z),(b,_,_) in zip(Q,Q[1:]):
 for e in D["eats"]:
     put(e+.05,nrm(band(nz(.18),1500,6000)*env(.18,.02,.05)),.035)
     for k in range(4):put(e+.66+k*.26,nrm(band(nz(.09)*(R.random(int(.09*SR))>.93),700,5000)*env(.09,.003,.03)),.045-.006*k)
-if EP!="ep4":
+if EP not in("ep4","ep7"):
     hot=[l for l in T["lines"] if l["w"]=="J"]                         # steam hiss under her shouting
     for l in hot[1:]:seg(l["s"],min(l["e"]+.5,T["dur"]-.1),band(nz(l["e"]-l["s"]+.7),3500,9000),.022)
     le=T["lines"][-1]["e"];st=Q[-2][0]                                 # last glare: kettle about to blow
@@ -91,6 +91,22 @@ if EP=="ep6":                                       # thoughts sound dreamy unti
             for k,(d,gn) in enumerate(((.045,.4),(.095,.32),(.16,.24),(.24,.16),(.34,.1))):
                 e=min(b+int(d*SR),n);seg_=dry[:e-a-int(d*SR)];fx[a+int(d*SR):a+int(d*SR)+len(seg_)]+=band(seg_,250,3800)*gn
     boom(LN[3]["s"]-.1,.15);boom(LN[11]["e"]+.08,.35);boom(LN[14]["s"]-.35,.3)
+if EP=="ep7":                                       # night crickets; everything thought (not said) echoes
+    v=v.copy();t=.3
+    while t<T["dur"]-.4:
+        if not any(l["w"]=="Y" and l["s"]-.3<t<l["e"]+.3 for l in LN):
+            for j in range(3):put(t+j*.06,nrm(np.sin(2*np.pi*4300*np.arange(int(.04*SR))/SR)*np.hanning(int(.04*SR))),.014)
+        t+=1.05
+    for l in LN:
+        if l["w"] not in "XY":continue
+        for i,x in enumerate((79,83,86)):pluck(l["s"]-.2+i*.06,x,.024)
+        a,b=int(l["s"]*SR),int((l["e"]+.02)*SR);dry=v[a:b].copy()
+        for d,gn in((.045,.4),(.095,.32),(.16,.24),(.24,.16),(.34,.1)):
+            e=min(b+int(d*SR),n);seg_=dry[:e-a-int(d*SR)];fx[a+int(d*SR):a+int(d*SR)+len(seg_)]+=band(seg_,250,3800)*gn
+        if l["w"]=="Y":chord(l["s"]-.2,(45,52,57,60),l["e"]-l["s"]+.6,.012)
+    boom(LN[5]["s"]-.12,.3);boom(LN[9]["s"]-.12,.3);boom(LN[11]["s"]-.1,.3);boom(LN[13]["words"][10][1]-.04,.35)
+    z=LN[14]["e"]+.6
+    for d,x in((0,72),(1.1,76),(1.5,79),(1.65,84)):pluck(z+d,x,.05)
 if EP=="ep5":                                                                                        # Jingle Bells (public domain) until she blows up
     stop=LN[4]["s"]-.1;t=0;b8=.21
     mel=[(76,1),(76,1),(76,2),(76,1),(76,1),(76,2),(76,1),(79,1),(72,1.5),(74,.5),(76,4),(77,1),(77,1),(77,1.5),(77,.5),(77,1),(76,1),(76,1),(76,.5),(76,.5),(76,1),(74,1),(74,1),(76,1),(74,2),(79,2)]

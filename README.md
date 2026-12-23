@@ -11,6 +11,7 @@ Original 3D animated couple-comedy shorts: **June & Theo** (1080x1920, 30 fps), 
 | `eps/ep4` | 58 s | "The haircut" |
 | `eps/ep5` | 30 s | "What did you get me for Christmas?!" |
 | `eps/ep6` | 49 s | "Theo thinks out loud" |
+| `eps/ep7` | not final | "In her mind: are you sleeping?" (staged with stand-in timing, lines 2 to 14 still need recording: `python3 tts2.py ep7 2 3 4 5 6 7 8 9 10 11 12 13 14`, then `python3 mix2.py ep7 5.2 auto`, then build, times, sound2 and final as usual) |
 | `lines.json`, `vo/` | 50 s | first version, "Do penguins have knees?" |
 
 ## Files
