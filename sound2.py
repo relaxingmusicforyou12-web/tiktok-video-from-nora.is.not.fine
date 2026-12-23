@@ -101,10 +101,10 @@ if EP=="ep7":                                       # night crickets; everything
         if l["w"] not in "XY":continue
         for i,x in enumerate((79,83,86)):pluck(l["s"]-.2+i*.06,x,.024)
         a,b=int(l["s"]*SR),int((l["e"]+.02)*SR);dry=v[a:b].copy()
-        for d,gn in((.045,.4),(.095,.32),(.16,.24),(.24,.16),(.34,.1)):
+        for d,gn in((.045,.3),(.095,.24),(.16,.18),(.24,.12),(.34,.08)):
             e=min(b+int(d*SR),n);seg_=dry[:e-a-int(d*SR)];fx[a+int(d*SR):a+int(d*SR)+len(seg_)]+=band(seg_,250,3800)*gn
         if l["w"]=="Y":chord(l["s"]-.2,(45,52,57,60),l["e"]-l["s"]+.6,.012)
-    boom(LN[5]["s"]-.12,.3);boom(LN[9]["s"]-.12,.3);boom(LN[11]["s"]-.1,.3);boom(LN[13]["words"][10][1]-.04,.35)
+    boom(LN[5]["s"]-.12,.2);boom(LN[9]["s"]-.12,.2);boom(LN[11]["s"]-.1,.22);boom(LN[13]["words"][10][1]-.04,.24)
     z=LN[14]["e"]+.6
     for d,x in((0,72),(1.1,76),(1.5,79),(1.65,84)):pluck(z+d,x,.05)
 if EP=="ep5":                                                                                        # Jingle Bells (public domain) until she blows up
