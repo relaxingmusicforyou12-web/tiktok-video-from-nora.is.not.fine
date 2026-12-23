@@ -7,3 +7,4 @@ vo/voice.wav
 .env*
 *.log
 __pycache__/
+bundle3.js

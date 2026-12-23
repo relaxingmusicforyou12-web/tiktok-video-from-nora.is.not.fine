@@ -1,0 +1,1 @@
+import fs from 'fs';import {plan} from './src/plan8.js';const T=JSON.parse(fs.readFileSync('eps/ep8_ro/timeline.json')),C=plan(T);fs.writeFileSync('eps/ep8_ro/shots.json',JSON.stringify(C.map(([t,set,,,,,o={}])=>({t:+t.toFixed(3),set,...o}))));console.log(C.length,'shots')

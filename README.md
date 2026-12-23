@@ -14,6 +14,7 @@ Original 3D animated couple-comedy shorts: **June & Theo** (1080x1920, 30 fps), 
 | `eps/ep6` | 49 s | "Theo thinks out loud" |
 | `eps/ep6_ro` | 46 s | episode 6 in Romanian (voices and captions) |
 | `eps/ep7_ro` | 44 s | "A fost canapeaua" (Romanian original) |
+| `eps/ep8_ro` | 64 s | "Cine e Sarah?" (Romanian, low-poly couple, own renderer) |
 | `lines.json`, `vo/` | 50 s | first version, "Do penguins have knees?" |
 
 ## Files
@@ -36,6 +37,14 @@ python3 mix2.py ep7_ro 2.2 auto
 bash build2.sh && node times.mjs                     # bundle, cut times
 python3 sound2.py ep1 && python3 sound2.py ep2 && python3 sound2.py ep3   # also ep4 to ep6 and ep5_ro to ep7_ro; sound effects and mix
 bash final.sh 1 2 3 4 5 6 5_ro 6_ro 7_ro                               # renders to out/
+```
+
+Episode 8 uses `src/lp.js` (low-poly characters and sets), `src/plan8.js` (shots), `src/main3.js` (renderer), `sound3.py` and `tts_ro.py` (native Romanian voices):
+
+```bash
+python3 tts_ro.py ep8_ro && python3 mix2.py ep8_ro 2.6 auto && node plan8.mjs && python3 sound3.py
+npx esbuild src/main3.js --bundle --minify --loader:.json=json --outfile=bundle3.js
+BUNDLE=bundle3.js bash final.sh 8_ro
 ```
 
 `tts2.py epN` makes new voice lines with ElevenLabs. It holds no key: it expects the request to be authenticated outside the script.
