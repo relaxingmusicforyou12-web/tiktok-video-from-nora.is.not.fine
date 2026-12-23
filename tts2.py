@@ -1,6 +1,6 @@
 import json,base64,subprocess,sys
 from concurrent.futures import ThreadPoolExecutor
-V={"J":"cgSgspJ2msm6clMCkdW9","T":"iP95p4xoKVk53GoZ742B"};ep=sys.argv[1];only=[int(x) for x in sys.argv[2:]];L=json.load(open(f"eps/{ep}/lines.json"))
+V={"J":"cgSgspJ2msm6clMCkdW9","T":"iP95p4xoKVk53GoZ742B","N":"cgSgspJ2msm6clMCkdW9","B":"nPczCjzI2devNBz1zQrb"};ep=sys.argv[1];only=[int(x) for x in sys.argv[2:]];L=json.load(open(f"eps/{ep}/lines.json"))
 def go(i):
     w,t,_=L[i][:3];b=json.dumps({"text":t,"model_id":"eleven_v3","voice_settings":{"stability":0.0 if w=="J" else 0.5},"seed":11})
     r=subprocess.run(["curl","-s","-m","80",f"https://api.elevenlabs.io/v1/text-to-speech/{V[w]}/with-timestamps?output_format=mp3_44100_128","-H","Content-Type: application/json","--data-binary",b],capture_output=True,text=True).stdout

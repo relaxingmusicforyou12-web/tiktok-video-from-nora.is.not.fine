@@ -7,6 +7,7 @@ Original 3D animated couple-comedy shorts: **June & Theo** (1080x1920, 30 fps), 
 |---|---|---|
 | `eps/ep1` | 30 s | "Do you know why I'm mad?!" (the dishwasher) |
 | `eps/ep2` | 30 s | "What day is it today?!" (the anniversary) |
+| `eps/ep3` | 48 s | "Strangers at a bar" |
 | `lines.json`, `vo/` | 50 s | first version, "Do penguins have knees?" |
 
 ## Files
@@ -20,9 +21,10 @@ Needs Node, Playwright with Chromium, ffmpeg, and Python with `numpy` and `pocke
 ```bash
 npm ci && mkdir -p out
 python3 mix2.py ep1 1.3 && python3 mix2.py ep2 2.4   # voice track and word timings, 30 s
+python3 mix2.py ep3 1.7 auto                         # same, natural length
 bash build2.sh && node times.mjs                     # bundle, cut times
-python3 sound2.py ep1 && python3 sound2.py ep2       # sound effects and mix
-bash final.sh                                        # renders both to out/
+python3 sound2.py ep1 && python3 sound2.py ep2 && python3 sound2.py ep3   # sound effects and mix
+bash final.sh 1 2 3                                  # renders to out/
 ```
 
 `tts2.py epN` makes new voice lines with ElevenLabs. It holds no key: it expects the request to be authenticated outside the script.

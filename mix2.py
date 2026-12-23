@@ -1,4 +1,4 @@
-# builds voice track + word timings (forced alignment), stretched by its pauses to exactly 30 s
+# builds voice track + word timings (forced alignment), stretched by its pauses to 30 s (or natural length with "auto")
 import json,subprocess,re,sys,numpy as np
 from pocketsphinx import Decoder
 SR=44100;DUR=30.0;TAIL=float(sys.argv[2]) if len(sys.argv)>2 else 1.6;ep=sys.argv[1];L=json.load(open(f"eps/{ep}/lines.json"));C=[]
@@ -16,7 +16,9 @@ for i,l in enumerate(L):
     h=441;e=np.array([np.sqrt((x[k:k+h]**2).mean()) for k in range(0,len(x)-h,h)]);on=np.where(e>max(e.max()*.05,.004))[0];y=x[max(0,on[0]*h-700):on[-1]*h+3000].copy()
     y=squeeze(y)
     y[:300]*=np.linspace(0,1,300);y[-2000:]*=np.linspace(1,0,2000);y*=(.15 if l[0]=="J" else .125)/np.sqrt((y[np.abs(y)>.02]**2).mean());C.append(np.tanh(y*1.1)/1.1)
-sp=sum(map(len,C))/SR;g=sum(l[2] for l in L[1:]);k=(DUR-TAIL-L[0][2]-sp)/g;print(ep,"speech",round(sp,2),"gap scale",round(k,2))
+sp=sum(map(len,C))/SR;g=sum(l[2] for l in L[1:])
+if "auto" in sys.argv:DUR=round((L[0][2]+sp+g+TAIL)*30)/30   # natural pauses, any length
+k=(DUR-TAIL-L[0][2]-sp)/g;print(ep,"speech",round(sp,2),"gap scale",round(k,2))
 t=0;m=np.zeros(int(DUR*SR),np.float32);tl=[]
 for i,(l,y) in enumerate(zip(L,C)):
     t+=l[2]*(k if i else 1);a=int(t*SR);n=len(y);m[a:a+n]+=y[:len(m)-a]

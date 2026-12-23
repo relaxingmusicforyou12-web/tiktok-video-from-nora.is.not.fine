@@ -16,9 +16,10 @@ export function makeChar(o){
  // torso
  const tg=new RoundedBoxGeometry(1.5,1.66,1.02,10,.4),tp=tg.attributes.position;for(let i=0;i<tp.count;i++){const y=tp.getY(i),k=1.05-.17*ss(-.5,.8,y);tp.setX(i,tp.getX(i)*k);tp.setZ(i,tp.getZ(i)*(k+.04*Math.cos(y*2)))}tg.computeVertexNormals();torso.add(mesh(tg,top,[0,.8,0]));
  torso.add(mesh(new THREE.TorusGeometry(.4,.13,16,48),plain,[0,1.56,.04],[Math.PI/2,0,0]));torso.add(mesh(new THREE.TorusGeometry(.62,.1,12,48),plain,[0,.06,0],[Math.PI/2,0,0]));
+ const legs=new THREE.Group();root.add(legs);
  // legs
- for(const s of[-1,1]){const kx=s*(o.kneeW||.42);root.add(mesh(limbGeo([V(s*.36,.3,-.1),V(s*.38,.34,.75),V(kx,.27,1.28),V(kx,-.3,1.45),V(kx,-1.2,1.42)],u=>.335-.06*u,34,24),pants));
-  root.add(mesh(limbGeo([V(kx,-1.05,1.42),V(kx,-1.25,1.42),V(kx,-1.4,1.42)],u=>.25,8,20),sock));const f=box(.5,.36,.88,.18,o.slip?M(o.slip,{roughness:.95}):sock,[kx,-1.47,1.62]);root.add(f)}
+ for(const s of[-1,1]){const kx=s*(o.kneeW||.42);legs.add(mesh(limbGeo([V(s*.36,.3,-.1),V(s*.38,.34,.75),V(kx,.27,1.28),V(kx,-.3,1.45),V(kx,-1.2,1.42)],u=>.335-.06*u,34,24),pants));
+  legs.add(mesh(limbGeo([V(kx,-1.05,1.42),V(kx,-1.25,1.42),V(kx,-1.4,1.42)],u=>.25,8,20),sock));const f=box(.5,.36,.88,.18,o.slip?M(o.slip,{roughness:.95}):sock,[kx,-1.47,1.62]);legs.add(f)}
  // head
  head.add(mesh(headGeo(),skin));
  for(const s of[-1,1])head.add(ball(.17,skin,[s*.98,-.1,-.02],[.6,1,.9]));
@@ -44,10 +45,13 @@ export function makeChar(o){
   const up=mesh(new THREE.SphereGeometry(.232,40,18,0,Math.PI*2,0,Math.PI/2),lidM),lo=mesh(new THREE.SphereGeometry(.229,40,18,0,Math.PI*2,0,Math.PI/2),lidM);up.castShadow=lo.castShadow=false;e.add(up,lo);eyes.push({g,up,lo,gl,s});
   const b=mesh(new THREE.CapsuleGeometry(.052,.27,8,16),M(o.brow,{roughness:.7}));head.add(b);brows.push({b,s})}
  const mouthM=new THREE.MeshBasicMaterial({color:'#4a1517',side:2}),tongueM=new THREE.MeshBasicMaterial({color:'#e0666a',side:2}),teethM=new THREE.MeshBasicMaterial({color:'#fff6ec',side:2});const mo=strip(mouthM),to=strip(tongueM),te=strip(teethM);head.add(mo,to,te);
+ // disguise
+ const mou=new THREE.Group();for(const s of[-1,1])mou.add(mesh(limbGeo([V(0,.03,0),V(s*.16,.05,.03),V(s*.33,-.03,0),V(s*.47,.09,-.07)],u=>.012+.085*Math.pow(Math.sin(Math.PI*(.18+.8*u)),.9),22,14),M('#17100e',{roughness:.45})));mou.position.set(0,-.29,faceZ(0,-.29)+.06);mou.visible=false;head.add(mou);
+ const tie=new THREE.Group();for(const s of[-1,1]){const q=mesh(new THREE.ConeGeometry(.2,.36,20),M('#7a2140',{roughness:.5}),[s*.19,0,0],[0,0,s*Math.PI/2]);q.scale.z=.45;tie.add(q)}tie.add(ball(.09,M('#5d1730'),[0,0,.03]));tie.position.set(0,1.42,.62);tie.visible=false;torso.add(tie);
  // arms
  const arms=[-1,1].map(s=>{const a=mesh(new THREE.BufferGeometry(),arm);a.frustumCulled=false;torso.add(a);const h=new THREE.Group();h.add(ball(.215,skin,[0,0,0],[1,1.05,.85]));const th=ball(.09,skin,[-s*.17,.09,.06],[1,1.4,1]);h.add(th);const cuff=mesh(new THREE.TorusGeometry(.175,.075,12,28),plain);torso.add(h,cuff);return{s,a,h,cuff}});
  const c0=skin.color.clone(),l0=lidM.color.clone(),cR=new THREE.Color('#ee4a34'),lR=new THREE.Color('#c9321f');
- return{root,torso,head,pose(p){const rg=cl(p.rage||0);skin.color.copy(c0).lerp(cR,.8*rg);lidM.color.copy(l0).lerp(lR,.8*rg);noseM.color.copy(n0).lerp(lR,.8*rg);
+ return{root,torso,head,legs,mou,tie,pose(p){const rg=cl(p.rage||0);skin.color.copy(c0).lerp(cR,.8*rg);lidM.color.copy(l0).lerp(lR,.8*rg);noseM.color.copy(n0).lerp(lR,.8*rg);
   torso.rotation.set(p.leanX,p.twist,p.leanZ);torso.scale.set(1-.012*p.br,1+.012*p.br,1+.02*p.br);
   head.rotation.set(p.pitch,p.yaw,p.roll,'YXZ');head.position.set(0,2.36+p.hy,.06+p.hz);
   for(const e of eyes){e.g.rotation.set(-p.gy,p.gx,0);const L=cl(Math.max(p.lid,p.blink));e.up.rotation.set(-.75+1.62*L,0,0);e.lo.rotation.set(Math.PI+.62-.45*p.squint-.1*p.blink,0,0);e.gl.visible=L<.75}

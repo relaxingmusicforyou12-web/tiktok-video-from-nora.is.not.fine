@@ -1,0 +1,20 @@
+[
+["N","[dry, storytelling] Date night. Your boyfriend says, let's act like we've never met.",0.05],
+["N","[deadpan] He thinks it'll be sexy. You're still mad about the dishwasher.",0.25],
+["T","[smooth, flirty] Hey. Is this seat taken?",0.7],
+["J","[cold] I have a boyfriend.",0.4],
+["T","[smug, flirty] Lucky guy. What's he like?",0.35],
+["J","[flat] Useless.",0.55],
+["J","[angry] I asked him for ONE thing. Empty the dishwasher!",0.75],
+["T","[nervous] Maybe he's really busy?",0.35],
+["J","[shouting] He was watching PENGUIN videos!",0.2],
+["T","[defensive] Penguins are interesting. They have knees.",0.4],
+["J","[suspicious, angry] Whose side are you on, STRANGER?!",0.3],
+["T","[casual] I just think he was gonna do it next Tuesday.",0.4],
+["N","[quiet, ominous] The whole bar goes quiet.",0.7],
+["J","[menacing, quiet] I never said anything about Tuesday.",0.6],
+["T","[scared] Lucky guess?",1.0],
+["J","[screaming] What's my NAME, stranger?!",0.3],
+["B","[tired, deep] Buddy. It's June.",1.2],
+["T","[confused] I thought it was December.",0.6]
+]

@@ -17,7 +17,7 @@ def seg(a,b,x,g):
 wind=lambda d:band(nz(d),250,900)*(1+.6*np.sin(np.arange(int(d*SR))/SR*3))
 hum=lambda d:sum(np.sin(2*np.pi*f*np.arange(int(d*SR))/SR)/k for k,f in enumerate([60,120,180,240],1))
 def tick(t,f,g):put(t,nrm(np.sin(2*np.pi*f*np.arange(int(.05*SR))/SR)*env(.05,.0005,.008)+.3*band(nz(.05),2000,6000)*env(.05,.0005,.004)),g)
-D=json.load(open("eps/"+EP+"/cuts.json"));Q=D["cuts"]+[[30.0,"",False]]
+D=json.load(open("eps/"+EP+"/cuts.json"));Q=D["cuts"]+[[T["dur"],"",False]]
 def pluck(t,m,g=.05):
     f=440*2**((m-69)/12);q=np.arange(int(.5*SR))/SR;put(t,sum(np.sin(2*np.pi*f*k*q)*np.exp(-q*(9+5*k))/k**1.4 for k in range(1,6))*np.minimum(1,q/.003),g)
 def sweep(t,a,b,d,g):
@@ -37,15 +37,26 @@ for e in D["eats"]:
     put(e+.05,nrm(band(nz(.18),1500,6000)*env(.18,.02,.05)),.035)
     for k in range(4):put(e+.66+k*.26,nrm(band(nz(.09)*(R.random(int(.09*SR))>.93),700,5000)*env(.09,.003,.03)),.045-.006*k)
 hot=[l for l in T["lines"] if l["w"]=="J"]                         # steam hiss under her shouting
-for l in hot[1:]:seg(l["s"],min(l["e"]+.5,29.9),band(nz(l["e"]-l["s"]+.7),3500,9000),.022)
+for l in hot[1:]:seg(l["s"],min(l["e"]+.5,T["dur"]-.1),band(nz(l["e"]-l["s"]+.7),3500,9000),.022)
 le=T["lines"][-1]["e"];st=Q[-2][0]                                 # last glare: kettle about to blow
-q=np.arange(int((29.95-st)*SR))/SR;f=900+1500*(q/q[-1])**1.5;seg(st,29.95,band(nz(q[-1]+.05),3000,9000)[:len(q)],.05);put(st,np.sin(2*np.pi*np.cumsum(f)/SR+2*np.sin(2*np.pi*7*q))*(q/q[-1])**1.5,.05)
+q=np.arange(int(((T["dur"]-.05)-st)*SR))/SR;f=900+1500*(q/q[-1])**1.5;seg(st,(T["dur"]-.05),band(nz(q[-1]+.05),3000,9000)[:len(q)],.05);put(st,np.sin(2*np.pi*np.cumsum(f)/SR+2*np.sin(2*np.pi*7*q))*(q/q[-1])**1.5,.05)
 t=T["lines"][-2]["e"]+.15                                         # awkward clock
 while t<T["lines"][-1]["s"]-.1:
     put(t,nrm(np.sin(2*np.pi*1900*np.arange(int(.05*SR))/SR)*env(.05,.0005,.008)),.05);t+=.4
 if D["hit"]:
     h=D["hit"];whoosh(h-.08,.12);put(h,nrm(band(nz(.3),60,700)*env(.3,.003,.05)),.4);sweep(h,170,60,.2,.25)
     for i in range(34):put(h+.12+R.random()**.7*1.1,nrm(band(nz(.04),1200,5000)*env(.04,.001,.008)),.05*R.uniform(.4,1))
+if EP=="ep3":                                                     # bar: walking bass + brushes until the room goes quiet
+    LN=T["lines"];stop=LN[12]["s"]-.38;bt=60/112;t=0;k=0;walk=[36,40,43,45,46,45,43,40,41,45,48,50,43,47,50,47]
+    while t<stop-.05:
+        f=440*2**((walk[k%16]+0-69)/12);d=min(bt*1.1,stop-t);q=np.arange(int(d*SR))/SR;put(t,sum(np.sin(2*np.pi*f*h*q)*np.exp(-q*(3+2.2*h))/h**1.1 for h in range(1,7))*np.minimum(1,q/.006)*np.minimum(1,(d-q)/.02),.05)
+        put(t+(bt*.66 if k%2 else 0),nrm(band(nz(.12),4000,11000)*env(.12,.004,.035)),.016)
+        if k%8 in(2,5):
+            for c in((60,64,67,70) if k%16<8 else (60,65,69,72)):pluck(t+bt*.66,c,.012)
+        t+=bt;k+=1
+    seg(0,stop,band(nz(stop),180,900)*(1+.4*np.sin(np.arange(int(stop*SR))/SR*2.3)),.02)
+    q=np.arange(int(.32*SR))/SR;put(stop,nrm(band(nz(.32),500,5000)*np.abs(np.sin(2*np.pi*(5*q-6*q*q)))**.5*np.exp(-q*5)),.16)   # record scratch
+    whoosh(LN[2]["s"]-.4,.09);sweep(LN[14]["s"]+.35,900,240,.4,.07);put(LN[14]["s"]+1.25,nrm(band(nz(.08),200,1500)*env(.08,.002,.015)),.09)
 m=v+fx;m[-int(.12*SR):]*=np.linspace(1,0,int(.12*SR))
 m.astype(np.float32).tofile("eps/"+EP+"/mix.f32");v.astype(np.float32)
 rms=lambda x:20*np.log10(np.sqrt((x**2).mean())+1e-9);print("voice",rms(v),"fx",rms(fx),"peak",abs(m).max())
