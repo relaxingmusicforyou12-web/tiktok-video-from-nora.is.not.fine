@@ -10,6 +10,7 @@ Original 3D animated couple-comedy shorts: **June & Theo** (1080x1920, 30 fps), 
 | `eps/ep3` | 48 s | "Strangers at a bar" |
 | `eps/ep4` | 58 s | "The haircut" |
 | `eps/ep5` | 30 s | "What did you get me for Christmas?!" |
+| `eps/ep6` | 49 s | "Theo thinks out loud" |
 | `lines.json`, `vo/` | 50 s | first version, "Do penguins have knees?" |
 
 ## Files
@@ -25,9 +26,10 @@ npm ci && mkdir -p out
 python3 mix2.py ep1 1.3 && python3 mix2.py ep2 2.4   # voice track and word timings, 30 s
 python3 mix2.py ep3 1.7 auto                         # same, natural length
 python3 mix2.py ep4 1.2 auto && python3 mix2.py ep5 1.0 tempo1.07
+python3 mix2.py ep6 3.6 auto
 bash build2.sh && node times.mjs                     # bundle, cut times
-python3 sound2.py ep1 && python3 sound2.py ep2 && python3 sound2.py ep3   # also ep4, ep5; sound effects and mix
-bash final.sh 1 2 3 4 5                               # renders to out/
+python3 sound2.py ep1 && python3 sound2.py ep2 && python3 sound2.py ep3   # also ep4 to ep6; sound effects and mix
+bash final.sh 1 2 3 4 5 6                               # renders to out/
 ```
 
 `tts2.py epN` makes new voice lines with ElevenLabs. It holds no key: it expects the request to be authenticated outside the script.

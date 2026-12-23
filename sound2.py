@@ -81,6 +81,16 @@ if EP=="ep4":
     for k in range(2):
         for j in range(3):
             if q0+k*.35+j*.05<T["dur"]-.1:put(q0+k*.35+j*.05,nrm(np.sin(2*np.pi*4300*np.arange(int(.035*SR))/SR)*np.hanning(int(.035*SR))),.03)
+if EP=="ep6":                                       # thoughts sound dreamy until she tells him they're out loud
+    v=v.copy()
+    for l in LN:
+        if l["w"]!="X":continue
+        for i,x in enumerate((79,83,86)):pluck(l["s"]-.2+i*.06,x,.028)
+        if l["i"]<8:
+            a,b=int(l["s"]*SR),int((l["e"]+.02)*SR);dry=v[a:b].copy()
+            for k,(d,gn) in enumerate(((.045,.4),(.095,.32),(.16,.24),(.24,.16),(.34,.1))):
+                e=min(b+int(d*SR),n);seg_=dry[:e-a-int(d*SR)];fx[a+int(d*SR):a+int(d*SR)+len(seg_)]+=band(seg_,250,3800)*gn
+    boom(LN[3]["s"]-.1,.15);boom(LN[11]["e"]+.08,.35);boom(LN[14]["s"]-.35,.3)
 if EP=="ep5":                                                                                        # Jingle Bells (public domain) until she blows up
     stop=LN[4]["s"]-.1;t=0;b8=.21
     mel=[(76,1),(76,1),(76,2),(76,1),(76,1),(76,2),(76,1),(79,1),(72,1.5),(74,.5),(76,4),(77,1),(77,1),(77,1.5),(77,.5),(77,1),(76,1),(76,1),(76,.5),(76,.5),(76,1),(74,1),(74,1),(76,1),(74,2),(79,2)]
