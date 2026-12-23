@@ -13,6 +13,7 @@ Original 3D animated couple-comedy shorts: **June & Theo** (1080x1920, 30 fps), 
 | `eps/ep5_ro` | 33 s | episode 5 in Romanian |
 | `eps/ep6` | 49 s | "Theo thinks out loud" |
 | `eps/ep6_ro` | 46 s | episode 6 in Romanian (voices and captions) |
+| `eps/ep7_ro` | 44 s | "A fost canapeaua" (Romanian original) |
 | `lines.json`, `vo/` | 50 s | first version, "Do penguins have knees?" |
 
 ## Files
@@ -31,9 +32,10 @@ python3 mix2.py ep4 1.2 auto && python3 mix2.py ep5 1.0 tempo1.07
 python3 mix2.py ep6 3.6 auto
 python3 mix2.py ep5_ro 1.0 auto
 python3 mix2.py ep6_ro 3.6 auto                      # Romanian, word timings from the TTS alignment
+python3 mix2.py ep7_ro 2.2 auto
 bash build2.sh && node times.mjs                     # bundle, cut times
-python3 sound2.py ep1 && python3 sound2.py ep2 && python3 sound2.py ep3   # also ep4 to ep6 and ep5_ro, ep6_ro; sound effects and mix
-bash final.sh 1 2 3 4 5 6 5_ro 6_ro                               # renders to out/
+python3 sound2.py ep1 && python3 sound2.py ep2 && python3 sound2.py ep3   # also ep4 to ep6 and ep5_ro to ep7_ro; sound effects and mix
+bash final.sh 1 2 3 4 5 6 5_ro 6_ro 7_ro                               # renders to out/
 ```
 
 `tts2.py epN` makes new voice lines with ElevenLabs. It holds no key: it expects the request to be authenticated outside the script.

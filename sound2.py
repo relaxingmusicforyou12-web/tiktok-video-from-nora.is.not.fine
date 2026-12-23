@@ -36,12 +36,24 @@ for (a,s_,z),(b,_,_) in zip(Q,Q[1:]):
 for e in D["eats"]:
     put(e+.05,nrm(band(nz(.18),1500,6000)*env(.18,.02,.05)),.035)
     for k in range(4):put(e+.66+k*.26,nrm(band(nz(.09)*(R.random(int(.09*SR))>.93),700,5000)*env(.09,.003,.03)),.045-.006*k)
-if BASE!="ep4":
+if BASE=="ep7":                                       # the couch
+    for l in T["lines"]:
+        if l["i"] in(4,6,8,10):seg(l["s"],min(l["e"]+.4,T["dur"]-.1),band(nz(l["e"]-l["s"]+.6),3500,9000),.022)
+    def toot(t,d,f0,f1,g,wob,seed):
+        r=np.random.default_rng(seed);k=int(d*SR);q=np.arange(k)/SR;u=q/d
+        j=np.interp(q,np.linspace(0,d,int(d*28)+4),r.uniform(1-wob,1+wob,int(d*28)+4));ph=np.cumsum((f0+(f1-f0)*u)*j)/SR
+        x=np.exp(-((ph%1)*5.5))*(1-np.exp(-(ph%1)*60))-.17+.10*r.standard_normal(k)*((ph%1)<.35)      # lip-flap pulses
+        fl=np.interp(q,np.linspace(0,d,int(d*17)+4),r.uniform(.45,1,int(d*17)+4));e=np.minimum(1,q/.012)*np.minimum(1,(d-q)/.05)
+        put(t,nrm(band(x*fl*e,90,1500)+.35*band(x*fl*e,1500,3800)),g)
+    (a,da,_),(b,db,_),(c,dc,_)=D["gas"];toot(a,da,210,330,.5,.05,4);toot(b,db,150,95,.62,.13,8);toot(c,dc,95,62,.62,.16,12);sweep(c,75,34,1.1,.35)
+    seg(c+.3,c+2.2,wind(2),.09)
+    p=c+.55;put(p,nrm(band(nz(.1),900,4500)*env(.1,.002,.02)),.12);sweep(p+.5,900,260,.45,.05);put(p+1.35,nrm(band(nz(.35),120,3500)*env(.35,.002,.06)),.3)   # print slips, falls, lands
+elif BASE!="ep4":
     hot=[l for l in T["lines"] if l["w"]=="J"]                         # steam hiss under her shouting
     for l in hot[1:]:seg(l["s"],min(l["e"]+.5,T["dur"]-.1),band(nz(l["e"]-l["s"]+.7),3500,9000),.022)
     le=T["lines"][-1]["e"];st=Q[-2][0]                                 # last glare: kettle about to blow
     q=np.arange(int(((T["dur"]-.05)-st)*SR))/SR;f=900+1500*(q/q[-1])**1.5;seg(st,(T["dur"]-.05),band(nz(q[-1]+.05),3000,9000)[:len(q)],.05);put(st,np.sin(2*np.pi*np.cumsum(f)/SR+2*np.sin(2*np.pi*7*q))*(q/q[-1])**1.5,.05)
-t=T["lines"][-2]["e"]+.15                                         # awkward clock
+t=T["lines"][-2]["e"]+(.15 if BASE!="ep7" else 99)                                         # awkward clock
 while t<T["lines"][-1]["s"]-.1:
     put(t,nrm(np.sin(2*np.pi*1900*np.arange(int(.05*SR))/SR)*env(.05,.0005,.008)),.05);t+=.4
 if D["hit"]:
@@ -81,16 +93,16 @@ if BASE=="ep4":
     for k in range(2):
         for j in range(3):
             if q0+k*.35+j*.05<T["dur"]-.1:put(q0+k*.35+j*.05,nrm(np.sin(2*np.pi*4300*np.arange(int(.035*SR))/SR)*np.hanning(int(.035*SR))),.03)
-if BASE=="ep6":                                       # thoughts sound dreamy until she tells him they're out loud
+if BASE in("ep6","ep7"):                                       # thoughts sound dreamy until she tells him they're out loud
     v=v.copy()
     for l in LN:
         if l["w"]!="X":continue
         for i,x in enumerate((79,83,86)):pluck(l["s"]-.2+i*.06,x,.028)
-        if l["i"]<8:
+        if l["i"]<(8 if BASE=="ep6" else 6):
             a,b=int(l["s"]*SR),int((l["e"]+.02)*SR);dry=v[a:b].copy()
             for k,(d,gn) in enumerate(((.045,.4),(.095,.32),(.16,.24),(.24,.16),(.34,.1))):
                 e=min(b+int(d*SR),n);seg_=dry[:e-a-int(d*SR)];fx[a+int(d*SR):a+int(d*SR)+len(seg_)]+=band(seg_,250,3800)*gn
-    boom(LN[3]["s"]-.1,.15);boom(LN[11]["e"]+.08,.35);boom(LN[14]["s"]-.35,.3)
+    if BASE=="ep6":boom(LN[3]["s"]-.1,.15);boom(LN[11]["e"]+.08,.35);boom(LN[14]["s"]-.35,.3)
 if BASE=="ep5":                                                                                        # Jingle Bells (public domain) until she blows up
     stop=LN[4]["s"]-.1;t=0;b8=.21
     mel=[(76,1),(76,1),(76,2),(76,1),(76,1),(76,2),(76,1),(79,1),(72,1.5),(74,.5),(76,4),(77,1),(77,1),(77,1.5),(77,.5),(77,1),(76,1),(76,1),(76,.5),(76,.5),(76,1),(74,1),(74,1),(76,1),(74,2),(79,2)]
