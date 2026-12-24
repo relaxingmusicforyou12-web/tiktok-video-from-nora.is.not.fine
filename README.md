@@ -15,6 +15,7 @@ Original 3D animated couple-comedy shorts: **June & Theo** (1080x1920, 30 fps), 
 | `eps/ep6_ro` | 46 s | episode 6 in Romanian (voices and captions) |
 | `eps/ep7_ro` | 44 s | "A fost canapeaua" (Romanian original) |
 | `eps/ep8_ro` | 64 s | "Cine e Sarah?" (Romanian, low-poly couple, own renderer) |
+| `eps/ep9_ro` | 69 s | "Crăciunul la soacră" (Romanian, low-poly; `src/set9.js`, `src/plan9.js`, `src/main4.js` as bundle4.js, `plan9.mjs`, `sound4.py`) |
 | `lines.json`, `vo/` | 50 s | first version, "Do penguins have knees?" |
 
 ## Files

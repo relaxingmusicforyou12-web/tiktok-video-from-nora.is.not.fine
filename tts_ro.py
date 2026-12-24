@@ -3,7 +3,8 @@ import asyncio,json,os,re,ssl,sys
 import edge_tts,edge_tts.communicate as ec
 if os.path.exists("/root/.ccr/ca-bundle.crt"):ec._SSL_CTX=ssl.create_default_context(cafile="/root/.ccr/ca-bundle.crt")
 ep=sys.argv[1];L=json.load(open(f"eps/{ep}/lines.json"));only=[int(x) for x in sys.argv[2:]] or range(len(L));PX=os.environ.get("HTTPS_PROXY")
-V={"V":("ro-RO-EmilNeural",10,-14),"H":("ro-RO-EmilNeural",10,22),"S":("ro-RO-AlinaNeural",8,6)}      # voice, rate %, pitch Hz
+V={"V":("ro-RO-EmilNeural",10,-14),"H":("ro-RO-EmilNeural",10,22),"S":("ro-RO-AlinaNeural",8,6),
+   "N":("ro-RO-AlinaNeural",8,2),"M":("ro-RO-AlinaNeural",8,10),"G":("ro-RO-AlinaNeural",0,-34),"T":("ro-RO-EmilNeural",10,22),"F":("ro-RO-EmilNeural",-6,-28)}      # voice, rate %, pitch Hz
 D=json.load(open(f"eps/{ep}/delivery.json")) if os.path.exists(f"eps/{ep}/delivery.json") else {}       # per line: extra rate, extra pitch
 async def go(i,sem):
     w,t=L[i][:2];txt=re.sub(r"\[.*?\]\s*","",t);n,r,p=V[w];dr,dp=D.get(str(i),(0,0));say="".join(c for c in txt)

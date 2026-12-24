@@ -8,3 +8,4 @@ vo/voice.wav
 *.log
 __pycache__/
 bundle3.js
+bundle4.js

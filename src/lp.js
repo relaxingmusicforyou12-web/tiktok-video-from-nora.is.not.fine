@@ -6,7 +6,7 @@ export const F=(c,o={})=>new T3.MeshStandardMaterial({color:c,roughness:.82,flat
 export const add=(g,geo,m,p=[0,0,0],r=[0,0,0],s=[1,1,1])=>{const o=new T3.Mesh(geo,m);o.position.set(...p);o.rotation.set(...r);o.scale.set(...s);o.castShadow=o.receiveShadow=true;g.add(o);return o};
 // every facet gets a slightly different shade: the hand-cut look
 export function facet(geo,color,j=.05,seed=3,o={}){const g=geo.index?geo.toNonIndexed():geo;const n=g.attributes.position.count,a=new Float32Array(n*3),r=rng(seed),c=new T3.Color(color),q=new T3.Color();for(let i=0;i<n;i+=6){q.copy(c).offsetHSL((r()-.5)*.012,0,(r()-.5)*j);for(let k=i;k<Math.min(n,i+6);k++)a.set([q.r,q.g,q.b],k*3)}g.setAttribute('color',new T3.BufferAttribute(a,3));return[g,F('#fff',{vertexColors:true,...o})]}
-const bx=(w,h,d,k=1)=>new T3.BoxGeometry(w,h,d,k,k,k);
+export const bx=(w,h,d,k=1)=>new T3.BoxGeometry(w,h,d,k,k,k);
 const N=2.7,HD=[.66,.72,.6],pn=(x,y,z)=>Math.pow(Math.abs(x)**N+Math.abs(y)**N+Math.abs(z)**N,-1/N);
 const faceZ=(x,y)=>HD[2]*Math.pow(Math.max(.02,1-Math.abs(x/HD[0])**N-Math.abs(y/HD[1])**N),1/N);
 function headG(f,a=16,b=12){const g=new T3.SphereGeometry(1,a,b),p=g.attributes.position;for(let i=0;i<p.count;i++){const x=p.getX(i),y=p.getY(i),z=p.getZ(i),k=pn(x,y,z)*(f?f(x,y,z):1);p.setXYZ(i,x*k*HD[0],y*k*HD[1],z*k*HD[2])}return g}
@@ -15,7 +15,7 @@ function drawFace(g,p,o){const W=512;g.clearRect(0,0,W,W);g.lineCap=g.lineJoin='
  if(o.sil){g.fillStyle='#e9dcff';g.font='800 330px Poppins';g.textAlign='center';g.fillText('?',256,380);return}
  if(p.blush>0){g.fillStyle=`rgba(235,90,80,${.38*p.blush})`;for(const s of[-1,1]){g.beginPath();g.ellipse(256+s*150,300,48,30,0,0,7);g.fill()}}
  if(o.freckles){g.fillStyle='#b8683c';for(const[x,y]of[[-150,285],[-122,300],[-168,305],[150,285],[122,300],[168,305]]){g.beginPath();g.arc(256+x,y,5,0,7);g.fill()}}
- for(const s of[-1,1]){const x=256+s*98+p.gx*20,y=222-p.gy*16;const big=1+.28*p.wideEye;const lid=cl(Math.max(p.lid,p.blink));
+ for(const s of[-1,1]){const x=256+s*98+p.gx*20,y=222-p.gy*16;const big=1+.28*p.wideEye;const lid=cl(Math.max(p.lid+(s>0?p.twitch*(.35+.35*Math.sin(p.wt*4.2)):0),p.blink));
   if(lid>.86){g.strokeStyle='#1c1216';g.lineWidth=11;g.beginPath();g.moveTo(x-30,y+4);g.quadraticCurveTo(x,y+18,x+30,y+4);g.stroke()}
   else{g.save();if(p.wideEye>.05){g.fillStyle='#fff';g.beginPath();g.ellipse(x-p.gx*8,y,46*big,54*big,0,0,7);g.fill()}
    g.beginPath();g.rect(x-90,y-60*big+lid*98*big,180,200);g.clip();const k=p.wideEye>.05?.62:1;g.fillStyle='#1c1216';g.beginPath();g.ellipse(x+p.gx*10*p.wideEye,y,30*k*big,39*k*big,0,0,7);g.fill();g.fillStyle='#fff';g.beginPath();g.arc(x-9,y-13,8.5*k,0,7);g.fill();g.restore();
@@ -27,7 +27,7 @@ function drawFace(g,p,o){const W=512;g.clearRect(0,0,W,W);g.lineCap=g.lineJoin='
  if(h<7){g.strokeStyle='#5a2320';g.lineWidth=12;g.beginPath();if(p.wob>0)for(let i=0;i<=16;i++)g.lineTo(mx-w+i/8*w,my+Math.sin(i*1.6+p.wt)*9*p.wob);else{g.moveTo(mx-w,my-c);g.quadraticCurveTo(mx,my+c,mx+w,my-c)}g.stroke()}
  else{g.fillStyle='#4a1619';g.beginPath();g.moveTo(mx-w,my-c*.5);g.quadraticCurveTo(mx,my-h*.45-c*.2,mx+w,my-c*.5);g.quadraticCurveTo(mx+w*.7,my+h,mx,my+h);g.quadraticCurveTo(mx-w*.7,my+h,mx-w,my-c*.5);g.fill();g.save();g.clip();g.fillStyle='#fff6ec';g.fillRect(mx-w,my-h*.6,w*2,h*.45+6);g.fillStyle='#e0666a';g.beginPath();g.ellipse(mx,my+h*1.02,w*.6,h*.42,0,0,7);g.fill();g.restore()}
  if(p.sweat>0){g.fillStyle='#8fd8ff';for(const[x,q]of[[70,0],[438,.45],[410,.8]]){const u=(p.wt*.09+q)%1,y=110+u*190;g.globalAlpha=p.sweat*(1-u*.6);g.beginPath();g.moveTo(x,y-24);g.quadraticCurveTo(x+17,y+4,x,y+14);g.quadraticCurveTo(x-17,y+4,x,y-24);g.fill()}g.globalAlpha=1}}
-export const P0={yaw:0,pitch:0,roll:0,lean:0,tilt:0,twist:0,dy:0,lid:.1,gx:0,gy:0,by:0,br2:0,ba:0,curve:0,open:0,wide:0,wideEye:0,blush:0,sweat:0,blink:0,mx:0,wob:0,wt:0,nose:1,red:0,L:[-.62,.42,.72],R:[.62,.42,.72]};
+export const P0={yaw:0,pitch:0,roll:0,lean:0,tilt:0,twist:0,dy:0,lid:.1,gx:0,gy:0,by:0,br2:0,ba:0,curve:0,open:0,wide:0,wideEye:0,blush:0,sweat:0,blink:0,mx:0,wob:0,wt:0,nose:1,red:0,twitch:0,L:[-.62,.42,.72],R:[.62,.42,.72]};
 export function makeLP(o){const root=new T3.Group(),torso=new T3.Group(),head=new T3.Group();root.add(torso);torso.add(head);const sil=o.sil;const E=sil?{emissive:'#2a1a55',emissiveIntensity:.8}:{};
  const col=(c)=>sil?'#2b1c4f':c;const [hg,sm]=facet(headG(),col(o.skin),.035,o.seed,E);const base=sm.color.clone(),sk=F(col(o.skin),E),skB=sk.color.clone(),slv=F(col(o.top),E);add(head,hg,sm);head.position.y=1.98;
  // torso, neck, collar
@@ -60,9 +60,9 @@ export function makeLP(o){const root=new T3.Group(),torso=new T3.Group(),head=ne
  pose(P0);return{root,torso,head,pose,glow(k){if(sil)root.traverse(m=>{if(m.isMesh&&m.material.emissive)m.material.emissiveIntensity=k})},stand,sit,hats}}
 // ---------- bits ----------
 export const sign=(w,h,txt,o={})=>{const m=new T3.Mesh(new T3.PlaneGeometry(w,h),new (o.lit?T3.MeshStandardMaterial:T3.MeshBasicMaterial)({map:tex(Math.round(512*w/Math.max(w,h)),Math.round(512*h/Math.max(w,h)),(g,W,H)=>{g.fillStyle=o.bg||'#fff';if(o.round){g.beginPath();g.roundRect(8,8,W-16,H-16,o.round);g.fill();g.lineWidth=12;g.strokeStyle=o.line||'#1c1216';g.stroke()}else if(o.bg!=='none')g.fillRect(0,0,W,H);g.textAlign='center';g.textBaseline='middle';for(const[t,x,y,s,c]of txt){g.fillStyle=c||'#1c1216';g.font=`800 ${s}px Poppins`;g.fillText(t,x*W,y*H,W*.92)}}),transparent:true,side:2,...(o.lit?{roughness:.8}:{toneMapped:false}),depthWrite:o.bg!=='none'}));if(o.lit)m.receiveShadow=true;return m};
-const sun=(s,c,i,p,t=[0,1.5,0],w=7)=>{const l=new T3.DirectionalLight(c,i);l.position.set(...p);l.target.position.set(...t);l.castShadow=true;l.shadow.mapSize.set(2048,2048);Object.assign(l.shadow.camera,{left:-w,right:w,top:w,bottom:-w,near:1,far:40});l.shadow.bias=-.0004;l.shadow.normalBias=.03;l.shadow.radius=5;s.add(l,l.target);return l};
-const pt=(s,c,i,p,d=12)=>{const l=new T3.PointLight(c,i,d,1.6);l.position.set(...p);s.add(l);return l};
-const cloth=(w,d,nx,nz,f,seed)=>{const g=new T3.PlaneGeometry(w,d,nx,nz);g.rotateX(-Math.PI/2);const p=g.attributes.position,r=rng(seed);for(let i=0;i<p.count;i++){const x=p.getX(i),z=p.getZ(i);p.setXYZ(i,x+(r()-.5)*.09,f(x,z)+(r()-.5)*.075,z+(r()-.5)*.09)}return g};
+export const sun=(s,c,i,p,t=[0,1.5,0],w=7)=>{const l=new T3.DirectionalLight(c,i);l.position.set(...p);l.target.position.set(...t);l.castShadow=true;l.shadow.mapSize.set(2048,2048);Object.assign(l.shadow.camera,{left:-w,right:w,top:w,bottom:-w,near:1,far:40});l.shadow.bias=-.0004;l.shadow.normalBias=.03;l.shadow.radius=5;s.add(l,l.target);return l};
+export const pt=(s,c,i,p,d=12)=>{const l=new T3.PointLight(c,i,d,1.6);l.position.set(...p);s.add(l);return l};
+export const cloth=(w,d,nx,nz,f,seed)=>{const g=new T3.PlaneGeometry(w,d,nx,nz);g.rotateX(-Math.PI/2);const p=g.attributes.position,r=rng(seed);for(let i=0;i<p.count;i++){const x=p.getX(i),z=p.getZ(i);p.setXYZ(i,x+(r()-.5)*.09,f(x,z)+(r()-.5)*.075,z+(r()-.5)*.09)}return g};
 export function pillow(s,p,r,c,k=1){const g=new T3.SphereGeometry(1,12,8),q=g.attributes.position;for(let i=0;i<q.count;i++){const x=q.getX(i),y=q.getY(i),z=q.getZ(i),m=Math.pow(x**4+y**4,-.25)||1;const e=Math.min(1.35,Math.hypot(x,y)*0+m);q.setXYZ(i,x*Math.min(e,1.3)*.95*k,y*Math.min(e,1.3)*.62*k,z*.3*k)}const[a,b]=facet(g,c,.04,7);return add(s,a,b,p,r)}
 export function stars(s,n,R=26,seed=9,zmax=-5){const r=rng(seed),ps=[];for(let i=0;i<n;i++){const a=r()*7,b=(r()-.5)*2.6;ps.push(Math.sin(a)*R*(.6+r()*.5),b*R*.6,zmax-r()*14)}const g=new T3.BufferGeometry();g.setAttribute('position',new T3.Float32BufferAttribute(ps,3));const m=new T3.Points(g,new T3.PointsMaterial({color:'#fff',size:.11,sizeAttenuation:true}));s.add(m);return m}
 // ---------- the bedroom ----------
